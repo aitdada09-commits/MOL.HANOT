@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجرنا | سوبرماركت ومواد غذائية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1250px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-light:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1e293b;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .badge {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1250px;
+      margin: 22px auto 10px;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: linear-gradient(120deg, #0f766e, #0ea5e9);
+      color: #fff;
+      border-radius: 20px;
+      padding: 34px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-box h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-box p {
+      opacity: 0.95;
+      max-width: 600px;
+    }
+
+    /* Categories Bar */
+    .categories-wrap {
+      max-width: 1250px;
+      margin: 18px auto;
+      padding: 0 20px;
+    }
+
+    .categories-grid {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      transition: 0.2s;
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1250px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin: 18px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .product-emoji {
+      font-size: 2.8rem;
+      text-align: center;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    /* Admin Dashboard (Section 12) */
+    .admin-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    .admin-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .admin-form input,
+    .admin-form select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: right;
+    }
+
+    th {
+      background: #f1f5f9;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 28px;
+    }
+
+    /* Cart Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 18px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .checkout-form input {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">🛒 متجرنا المغربي</div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج (تيد، حليب، تشيبس، ليكوش...)" />
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-accent" id="toggleAdminBtn">⚙️ 12. صفحة التحكم</button>
+        <button class="btn btn-light" id="openCartBtn">
+          🛍️ السلة <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="heroSection">
+    <div class="hero-box">
+      <div>
+        <h1>تقدية دارك كاملة فبلاصة وحدة!</h1>
+        <p>مواد التنظيف، المواد الغذائية، مشتقات الحليب، المشروبات، الحفاضات وماكلة الحيوانات بأثمنة مناسبة وتوصيل سريع.</p>
+      </div>
+      <button class="btn btn-accent" onclick="document.getElementById('categoriesBar').scrollIntoView({behavior:'smooth'})">
+        تصفح الأقسام الآن ⬇️
+      </button>
+    </div>
+  </section>
+
+  <!-- Categories Navigation (Sections 1 to 11 + All) -->
+  <section class="categories-wrap" id="categoriesBar">
+    <div class="categories-grid" id="categoriesContainer"></div>
+  </section>
+
+  <!-- Main Store Area -->
+  <main>
+    <div id="storeView">
+      <div class="section-title">
+        <span id="currentCategoryTitle">جميع المنتجات</span>
+        <small id="productCountLabel" style="color: var(--muted); font-size: 0.9rem;"></small>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Section 12: Admin Control Panel -->
+    <section class="admin-panel" id="adminPanel">
+      <div class="section-title">
+        <span>⚙️ القسم 12: صفحة التحكم (إدارة المتجر)</span>
+        <button class="btn btn-primary" id="backToStoreBtn">⬅️ الرجوع للمتجر</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="statProducts">0</h3>
+          <p>إجمالي المنتجات</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="statOrders">0</h3>
+          <p>إجمالي الطلبات</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="statRevenue">0 درهم</h3>
+          <p>مجموع المبيعات</p>
+        </div>
+      </div>
+
+      <h3>➕ إضافة منتج جديد</h3>
+      <form class="admin-form" id="addProductForm">
+        <input type="text" id="newName" placeholder="اسم المنتج" required />
+        <select id="newCategory" required></select>
+        <input type="number" id="newPrice" placeholder="الثمن (درهم)" min="1" step="0.5" required />
+        <input type="text" id="newEmoji" placeholder="رمز تعبيري (مثلاً 🧼)" value="📦" />
+        <button type="submit" class="btn btn-primary">حفظ المنتج</button>
+      </form>
+
+      <h3>📦 قائمة المنتجات</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المنتج</th>
+              <th>القسم</th>
+              <th>الثمن (درهم)</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTable"></tbody>
+        </table>
+      </div>
+
+      <h3>🧾 طلبات الزبناء</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الزبون</th>
+              <th>الهاتف والعنوان</th>
+              <th>المنتجات</th>
+              <th>المجموع</th>
+              <th>الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="adminOrdersTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛍️ سلة المشتريات</h3>
+        <button class="btn btn-danger" id="closeCartBtn">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div style="margin-top: 14px; font-weight: 800; font-size: 1.15rem; display: flex; justify-content: space-between;">
+        <span>المجموع:</span>
+        <span id="cartTotal">0 درهم</span>
+      </div>
+      <form class="checkout-form" id="checkoutForm">
+        <input type="text" id="customerName" placeholder="الاسم الكامل" required />
+        <input type="tel" id="customerPhone" placeholder="رقم الهاتف" required />
+        <input type="text" id="customerAddress" placeholder="العنوان / الحي" required />
+        <button type="submit" class="btn btn-primary" style="justify-content: center;">✅ تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 متجرنا المغربي — جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    // الأقسام الـ 11 للمنتجات (والقسم 12 هو صفحة التحكم)
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل' },
+      { id: 'cleaning', label: '1. مواد التنظيف' },
+      { id: 'food', label: '2. المواد الغذائية' },
+      { id: 'dairy', label: '3. مشتقات الحليب' },
+      { id: 'drinks', label: '4. المشروبات' },
+      { id: 'energy', label: '5. مشروبات الطاقة' },
+      { id: 'chips', label: '6. تشيبس' },
+      { id: 'biscuits', label: '7. بيسكوي' },
+      { id: 'diapers', label: '8. الحفاضات ليكوش' },
+      { id: 'always', label: '9. ألويز' },
+      { id: 'catfood', label: '10. ماكلة القطاط' },
+      { id: 'dogfood', label: '11. ماكلة الكلاب' }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: 'مسحوق غسيل أوتوماتيك 2 كلغ', category: 'cleaning', price: 48, emoji: '🧼' },
+      { id: 2, name: 'سائل تنظيف الأواني بالليمون', category: 'cleaning', price: 14, emoji: '🧽' },
+      { id: 3, name: 'زيت المائدة 2 لتر', category: 'food', price: 36, emoji: '🫒' },
+      { id: 4, name: 'أرز أبيض ممتاز 1 كلغ', category: 'food', price: 18, emoji: '🍚' },
+      { id: 5, name: 'حليب كامل الدسم 1 لتر', category: 'dairy', price: 10.5, emoji: '🥛' },
+      { id: 6, name: 'جبن مثلثات (16 قطعة)', category: 'dairy', price: 19, emoji: '🧀' },
+      { id: 7, name: 'مشروب غازي 1.5 لتر', category: 'drinks', price: 10, emoji: '🥤' },
+      { id: 8, name: 'عصير برتقال طبيعي 1 لتر', category: 'drinks', price: 13, emoji: '🧃' },
+      { id: 9, name: 'مشروب طاقة 250 مل', category: 'energy', price: 15, emoji: '⚡' },
+      { id: 10, name: 'مشروب طاقة بدون سكر', category: 'energy', price: 16, emoji: '🔋' },
+      { id: 11, name: 'تشيبس بطاطس بالملح حجم عائلي', category: 'chips', price: 12, emoji: '🥔' },
+      { id: 12, name: 'تشيبس بالجبن الحار', category: 'chips', price: 6, emoji: '🌶️' },
+      { id: 13, name: 'بيسكوي بالشوكولاتة', category: 'biscuits', price: 8, emoji: '🍪' },
+      { id: 14, name: 'بيسكوي شاي كلاسيكي', category: 'biscuits', price: 5, emoji: '🍘' },
+      { id: 15, name: 'حفاضات ليكوش مقاس 4 (44 قطعة)', category: 'diapers', price: 85, emoji: '👶' },
+      { id: 16, name: 'حفاضات ليكوش مقاس 3 (50 قطعة)', category: 'diapers', price: 82, emoji: '🧷' },
+      { id: 17, name: 'ألويز حماية ليلية (14 فوطة)', category: 'always', price: 22, emoji: '🌸' },
+      { id: 18, name: 'ألويز عادي بالأجنحة', category: 'always', price: 18, emoji: '🩷' },
+      { id: 19, name: 'كروكيط للقطط بالدجاج 1 كلغ', category: 'catfood', price: 38, emoji: '🐱' },
+      { id: 20, name: 'باتي للقطط بالسمك', category: 'catfood', price: 12, emoji: '🐟' },
+      { id: 21, name: 'كروكيط للكلاب باللحم 3 كلغ', category: 'dogfood', price: 95, emoji: '🐶' },
+      { id: 22, name: 'مكافآت للكلاب بالخضار', category: 'dogfood', price: 25, emoji: '🦴' }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('store_products')) || DEFAULT_PRODUCTS;
+    let orders = JSON.parse(localStorage.getItem('store_orders')) || [];
+    let cart = JSON.parse(localStorage.getItem('store_cart')) || [];
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function saveData() {
+      localStorage.setItem('store_products', JSON.stringify(products));
+      localStorage.setItem('store_orders', JSON.stringify(orders));
+      localStorage.setItem('store_cart', JSON.stringify(cart));
+    }
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? found.label : catId;
+    }
+
+    // Render Categories
+    function renderCategories() {
+      const container = document.getElementById('categoriesContainer');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-btn ${activeCategory === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+          ${cat.label}
+        </button>
+      `).join('');
+
+      const select = document.getElementById('newCategory');
+      select.innerHTML = CATEGORIES.filter(c => c.id !== 'all').map(cat => `
+        <option value="${cat.id}">${cat.label}</option>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    // Render Products
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('currentCategoryTitle').textContent =
+        activeCategory === 'all' ? 'جميع المنتجات' : getCategoryLabel(activeCategory);
+      document.getElementById('productCountLabel').textContent = `${filtered.length} منتج`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 30px; color: var(--muted);">لا توجد منتجات مطابقة لبحثك.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div>
+            <div class="product-emoji">${p.emoji || '📦'}</div>
+            <div class="product-cat">${getCategoryLabel(p.category)}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">${p.price} درهم</div>
+          </div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCart(${p.id})">
+            ➕ أضف للسلة
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Cart Functions
+    function addToCart(productId) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.qty += 1;
+      } else {
+        cart.push({ id: productId, qty: 1 });
+      }
+      saveData();
+      updateCartUI();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      saveData();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:20px 0;">السلة فارغة حالياً.</p>`;
+        document.getElementById('cartTotal').textContent = '0 درهم';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map(item => {
+        const p = products.find(prod => prod.id === item.id);
+        if (!p) return '';
+        const sub = p.price * item.qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+      
